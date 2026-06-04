@@ -1,15 +1,15 @@
-import pg from 'pg';
+import pg from "pg";
+import dotenv from "dotenv";
 
-const db =new pg.Client({
-    user:'postgres',
-    host:'localhost',
-    database:'job-tracker',
-    password:'Saranya@23',
-    port:5432
+dotenv.config();
 
+const db = new pg.Client({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
-db.connect()
-
+db.connect();
 
 export default db;
