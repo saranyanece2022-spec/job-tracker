@@ -10,7 +10,7 @@ function App() {
   const [editId, setEditId] = useState(null);
 
  useEffect(() => {
-    fetch("http://localhost:5000/applications")
+    fetch("https://job-tracker-67xe.onrender.com/applications")
       .then((response) => response.json())
       .then((data) => {
         setApplications(data);
@@ -33,7 +33,7 @@ function handleEdit(app) {
  
 
   const response = await fetch(
-    "http://localhost:5000/applications",
+    "https://job-tracker-67xe.onrender.com/applications",
     {
       method: "POST",
       headers: {
@@ -48,7 +48,7 @@ function handleEdit(app) {
   console.log(data);
 
   const response2 = await fetch(
-  "http://localhost:5000/applications"
+  "https://job-tracker-67xe.onrender.com/applications"
 );
 
 const updatedApplications =
@@ -68,7 +68,7 @@ setApplications(updatedApplications);
   };
 
   const response = await fetch(
-    `http://localhost:5000/applications/${editId}`,
+    `https://job-tracker-67xe.onrender.com/applications/${editId}`,
     {
       method: "PUT",
       headers: {
@@ -82,7 +82,7 @@ setApplications(updatedApplications);
   console.log(data);
 
   const response2 = await fetch(
-    "http://localhost:5000/applications"
+    "https://job-tracker-67xe.onrender.com/applications"
   );
 
   const updatedApplications =
@@ -98,7 +98,7 @@ setApplications(updatedApplications);
 
 
   async function handleDelete(id) {
-  await fetch(`http://localhost:5000/applications/${id}`, {
+  await fetch(`https://job-tracker-67xe.onrender.com/applications/${id}`, {
     method: "DELETE",
   });
 
